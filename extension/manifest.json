@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "TrackrJob Clipper",
+  "version": "1.0",
+  "description": "Instantly save job postings from LinkedIn directly to your TrackrJob dashboard.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://*.linkedin.com/*",
+    "http://127.0.0.1:5000/*",
+    "http://localhost:5000/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

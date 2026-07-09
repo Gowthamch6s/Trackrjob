@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 280px;
+      font-family: 'Inter', Arial, sans-serif;
+      background: #0f0f13;
+      overflow: hidden;
+    }
+
+    .popup {
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .popup-glow {
+      position: absolute;
+      top: -60px; left: 50%;
+      transform: translateX(-50%);
+      width: 200px; height: 120px;
+      background: radial-gradient(ellipse, rgba(99,102,241,0.35) 0%, transparent 70%);
+      pointer-events: none;
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0%,100% { opacity: 0.7; transform: translateX(-50%) scaleX(1); }
+      50% { opacity: 1; transform: translateX(-50%) scaleX(1.15); }
+    }
+
+    .popup-header {
+      padding: 18px 18px 0;
+      display: flex; align-items: center; gap: 10px;
+      position: relative;
+    }
+    .logo-mark {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 700; color: white;
+      box-shadow: 0 0 16px rgba(99,102,241,0.5);
+      animation: logoPop 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    @keyframes logoPop {
+      from { transform: scale(0.5); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    .app-name { font-size: 13px; font-weight: 600; color: #e2e8f0; }
+    .app-sub  { font-size: 10px; color: rgba(255,255,255,0.35); margin-top: 1px; }
+    .status-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #22c55e; margin-left: auto;
+      box-shadow: 0 0 8px rgba(34,197,94,0.7);
+      animation: blink 2s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+
+    .divider { height: 1px; background: rgba(255,255,255,0.06); margin: 14px 0 0; }
+
+    .job-preview { padding: 14px 18px; animation: slideIn 0.4s 0.1s cubic-bezier(0.22,1,0.36,1) both; }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .job-company { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .company-logo {
+      width: 26px; height: 26px;
+      background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+      border-radius: 6px; display: flex; align-items: center;
+      justify-content: center; font-size: 11px; font-weight: 700; color: white;
+    }
+    .company-name { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.5); }
+    .job-title {
+      font-size: 14px; font-weight: 600; color: #f1f5f9;
+      line-height: 1.3; margin-bottom: 10px;
+    }
+    .job-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+    .tag { font-size: 10px; font-weight: 500; padding: 3px 8px; border-radius: 20px; }
+    .tag-loc  { background: rgba(99,102,241,0.15); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.2); }
+    .tag-type { background: rgba(34,197,94,0.12);  color: #86efac; border: 1px solid rgba(34,197,94,0.18); }
+    .tag-exp  { background: rgba(251,191,36,0.1);  color: #fcd34d; border: 1px solid rgba(251,191,36,0.15); }
+
+    .btn-area { padding: 14px 18px 0; animation: slideIn 0.4s 0.2s cubic-bezier(0.22,1,0.36,1) both; }
+
+    .clip-btn {
+      width: 100%; padding: 11px 16px;
+      border-radius: 11px; border: none; cursor: pointer;
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 13px; font-weight: 600;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white;
+      box-shadow: 0 4px 20px rgba(99,102,241,0.4), 0 0 0 1px rgba(255,255,255,0.08);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .clip-btn:hover {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: 0 8px 28px rgba(99,102,241,0.55), 0 0 0 1px rgba(255,255,255,0.1);
+    }
+    .clip-btn:active { transform: scale(0.98); }
+    .clip-btn.success {
+      background: linear-gradient(135deg, #059669, #10b981);
+      box-shadow: 0 4px 20px rgba(16,185,129,0.45);
+    }
+    .clip-btn.loading { opacity: 0.8; cursor: not-allowed; }
+
+    .btn-shine {
+      position: absolute; inset: 0;
+      background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.18) 50%, transparent 70%);
+      transform: translateX(-100%);
+    }
+    .clip-btn:not(.loading):not(.success):hover .btn-shine {
+      animation: shine 0.5s ease forwards;
+    }
+    @keyframes shine { to { transform: translateX(100%); } }
+
+    .spinner {
+      width: 14px; height: 14px;
+      border: 2px solid rgba(255,255,255,0.25);
+      border-top-color: white; border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .status-bar {
+      display: flex; align-items: center; gap: 6px;
+      padding: 8px 18px 14px;
+    }
+    .status-text { font-size: 11px; color: rgba(255,255,255,0.35); }
+    .status-text.active { color: #86efac; }
+
+    .progress-track {
+      flex: 1; height: 2px; background: rgba(255,255,255,0.06);
+      border-radius: 2px; overflow: hidden; display: none;
+    }
+    .progress-fill {
+      height: 100%; border-radius: 2px;
+      background: linear-gradient(90deg, #6366f1, #8b5cf6);
+      width: 0%; transition: width 0.4s ease;
+    }
+    .progress-track.visible { display: block; }
+  </style>
+</head>
+<body>
+  <div class="popup">
+    <div class="popup-glow"></div>
+    <div class="popup-header">
+      <div class="logo-mark">T</div>
+      <div>
+        <div class="app-name">TrackrJob</div>
+        <div class="app-sub">Job tracker</div>
+      </div>
+      <div class="status-dot"></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="job-preview" id="jobPreview">
+      <div class="job-company">
+        <div class="company-logo">LI</div>
+        <span class="company-name">LinkedIn · just now</span>
+      </div>
+      <div class="job-title" id="jobTitle">Open a job page to preview</div>
+      <div class="job-tags">
+        <span class="tag tag-loc" id="tagLoc">—</span>
+        <span class="tag tag-type" id="tagType">—</span>
+        <span class="tag tag-exp" id="tagExp">—</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="btn-area">
+      <button class="clip-btn" id="clipBtn">
+        <div class="btn-shine"></div>
+        <span id="btnIcon">🚀</span>
+        <span id="btnLabel">Track this job</span>
+      </button>
+    </div>
+
+    <div class="status-bar">
+      <span class="status-text" id="statusText">Open a LinkedIn job page to clip</span>
+      <div class="progress-track" id="progressTrack">
+        <div class="progress-fill" id="progressFill"></div>
+        <!-- Inside your popup.html file -->
+<div class="status-container" style="margin-bottom: 12px; text-align: center;">
+  <p id="statusText" style="margin-bottom: 4px; font-size: 12px; color: #5f6368;">Reading job layout...</p>
+  
+  <!-- 👇 ADD THIS SCAN BUTTON RIGHT HERE 👇 -->
+  <button id="reScanBtn" style="background: none; border: none; color: #1a73e8; font-size: 11px; font-weight: 600; cursor: pointer; text-decoration: underline; padding: 2px 8px;">
+    🔄 Sync with Active Job Card
+  </button>
+</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
